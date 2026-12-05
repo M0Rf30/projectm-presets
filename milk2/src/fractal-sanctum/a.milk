@@ -1,8 +1,8 @@
-[preset00]
 MILKDROP_PRESET_VERSION=201
-PSVERSION=2
-PSVERSION_WARP=2
-PSVERSION_COMP=2
+PSVERSION=4
+PSVERSION_WARP=4
+PSVERSION_COMP=4
+[preset00]
 fRating=5.000000
 fGammaAdj=1.000000
 fDecay=0.970000
@@ -343,102 +343,103 @@ warp_52=`  em += float3(1.0, 0.78, 0.45)*rim*0.5;
 warp_53=`  ret = prev*0.92 + em*0.012*(1.0 + 1.5*q1);
 warp_54=`  ret = max(ret - 0.002, 0.0);
 warp_55=`}
-comp_1=`float2 cmul(float2 a, float2 b) { return float2(a.x*b.x - a.y*b.y, a.x*b.y + a.y*b.x); }
-comp_2=`float2 rot2(float2 p, float a) { float c = cos(a); float s = sin(a); return float2(c*p.x - s*p.y, s*p.x + c*p.y); }
-comp_3=`float3 hue(float h, float s)
-comp_4=`{
-comp_5=`  float3 k = abs(frac(h + float3(0.0, 0.66667, 0.33333))*6.0 - 3.0) - 1.0;
-comp_6=`  return (1.0 - s) + s*saturate(k);
-comp_7=`}
-comp_8=`float2 jview(float2 p)
-comp_9=`{
-comp_10=`  float2 s = rot2(p, q5) + float2(q9, q10);
-comp_11=`  float e = exp(-q4*q15);
-comp_12=`  float a = -q4*q16;
-comp_13=`  float2 w = 0.9*cmul(s, float2(e*cos(a), e*sin(a)));
-comp_14=`  float2 w2 = cmul(w, w);
-comp_15=`  return float2(q13, q14) + w - cmul(float2(q17, q18), w2) + cmul(float2(q24, q25), cmul(w2, w));
-comp_16=`}
-comp_17=`shader_body
-comp_18=`{
-comp_19=`  float ar = texsize.x*texsize.w;
-comp_20=`  float2 p = (uv - 0.5)*float2(ar, 1.0);
-comp_21=`  float r = length(p);
-comp_22=`  float t = time;
-comp_23=`  float2 c = float2(q2, q3);
-comp_24=`  float2 z = jview(p);
-comp_25=`  float2 t1 = 0.5*float2(cos(t*0.17), sin(t*0.13)) + float2(-0.1, 0.1);
-comp_26=`  float an = t*0.11 + q6*6.2832;
-comp_27=`  float2 nl = float2(cos(an), sin(an));
-comp_28=`  float m1 = 9.0;
-comp_29=`  float m2 = 9.0;
-comp_30=`  float m3 = 9.0;
-comp_31=`  float nu = 0.0;
-comp_32=`  float esc = 0.0;
-comp_33=`  for (int i = 0; i < 38; i++)
-comp_34=`  {
-comp_35=`    z = float2(z.x*z.x - z.y*z.y, 2.0*z.x*z.y) + c;
-comp_36=`    float d2 = dot(z, z);
-comp_37=`    float2 dz = z - t1;
-comp_38=`    m1 = min(m1, dot(dz, dz));
-comp_39=`    m2 = min(m2, abs(dot(z, nl) - 0.12));
-comp_40=`    m3 = min(m3, min(abs(z.x), abs(z.y)));
-comp_41=`    if (d2 > 1000.0)
-comp_42=`    {
-comp_43=`      nu = float(i) + 1.0 - log2(0.5*log2(d2));
-comp_44=`      esc = 1.0;
-comp_45=`      break;
-comp_46=`    }
-comp_47=`  }
-comp_48=`  float nc = nu - q4;
-comp_49=`  float f = frac(nc);
-comp_50=`  float cell = floor(nc);
-comp_51=`  float fw = min(length(float2(ddx(nc), ddy(nc))), 1.0);
-comp_52=`  float k1 = sqrt(m1);
-comp_53=`  float hs = frac(cell*0.61803 + 0.3);
-comp_54=`  float hv = frac(sin(cell*7.31 + 1.7)*9631.7);
-comp_55=`  float hb = 0.015 + 0.03*sin(q6*6.2832);
-comp_56=`  float jw = step(0.88, hs);
-comp_57=`  float hu = hb - 0.03 + 0.1*hs*(1.0 - jw)*1.13 + 0.6*jw;
-comp_58=`  float3 gold = float3(1.0, 0.76, 0.34);
-comp_59=`  float edge = min(f, 1.0 - f);
-comp_60=`  float lead = smoothstep(0.0, 0.06 + fw, edge);
-comp_61=`  float shade = (0.05 + 1.0*pow(sin(3.14159*f), 1.3))*(0.3 + 0.8*hv);
-comp_62=`  float3 pane = hue(hu, 1.0)*shade*lead;
-comp_63=`  float3 ext = pane*(0.8 + 0.6*smoothstep(10.0, 30.0, nu));
-comp_64=`  ext += gold*exp(-edge*edge*3000.0)*0.6*(1.0 - smoothstep(0.3, 1.0, fw));
-comp_65=`  ext += hue(hb + 0.58, 1.0)*exp(-m2*30.0)*0.8;
-comp_66=`  ext += gold*exp(-m3*45.0)*0.5;
-comp_67=`  ext += float3(1.0, 0.85, 0.55)*smoothstep(24.0, 38.0, nu)*0.5;
-comp_68=`  float aa = smoothstep(0.35, 0.9, fw);
-comp_69=`  ext = lerp(ext, float3(0.28, 0.09, 0.04)*(0.4 + 0.8*smoothstep(8.0, 26.0, nu)), aa);
-comp_70=`  float rb = k1*7.0;
-comp_71=`  float fr = frac(rb);
-comp_72=`  float hr = frac(sin(floor(rb)*17.13 + 3.7)*43758.5);
-comp_73=`  float fe = min(fr, 1.0 - fr);
-comp_74=`  float rsh = 0.08 + 1.0*pow(sin(3.14159*fr), 0.8);
-comp_75=`  float3 inn = hue(hb + 0.1*hr + 0.55*step(0.78, hr), 1.0)*rsh*smoothstep(0.0, 0.1, fe);
-comp_76=`  inn += gold*exp(-fe*fe*1200.0)*0.8;
-comp_77=`  inn *= 0.12 + 0.6*smoothstep(0.0, 1.0, 1.4 - k1);
-comp_78=`  inn += hue(hb + 0.58, 1.0)*exp(-m2*24.0)*0.7;
-comp_79=`  float3 col = lerp(inn, ext, esc);
-comp_80=`  float2 sg = rot2(p, t*0.02)*30.0;
-comp_81=`  float2 sid = floor(sg);
-comp_82=`  float4 sr = tex2D(sampler_pw_noise_lq, (sid + 0.5)/256.0);
-comp_83=`  float2 sd = frac(sg) - 0.5 - (sr.gb - 0.5)*0.6;
-comp_84=`  float spk = step(0.95, sr.r)*exp(-dot(sd, sd)*110.0)*(0.5 + 0.5*sin(t*(2.0 + 3.0*sr.a) + sr.b*40.0));
-comp_85=`  col += float3(1.0, 0.85, 0.6)*spk*0.7*(0.3 + 0.7*esc);
-comp_86=`  float2 ca = p/max(r, 0.001)*0.003*r;
-comp_87=`  float3 tr;
-comp_88=`  tr.r = tex2D(sampler_main, uv + ca).r;
-comp_89=`  tr.g = tex2D(sampler_main, uv).g;
-comp_90=`  tr.b = tex2D(sampler_main, uv - ca).b;
-comp_91=`  float3 b2 = GetBlur2(uv);
-comp_92=`  float3 b3 = GetBlur3(uv);
-comp_93=`  float wl = saturate(dot(tr, float3(0.3, 0.59, 0.11))*3.0);  col = col*(1.0 - 0.75*wl) + tr*1.1 + b2*0.12 + b3*0.12;
-comp_94=`  col *= 1.0 + 0.4*q1;
-comp_95=`  col = 1.0 - exp(-col*1.15);
-comp_96=`  col = lerp(col, col*col*(3.0 - 2.0*col), 0.6);
-comp_97=`  col *= lerp(0.4, 1.0, smoothstep(1.2, 0.3, r));
-comp_98=`  ret = saturate(col);
-comp_99=`}
+comp_1=`sampler sampler_pw_noise_lq;
+comp_2=`float2 cmul(float2 a, float2 b) { return float2(a.x*b.x - a.y*b.y, a.x*b.y + a.y*b.x); }
+comp_3=`float2 rot2(float2 p, float a) { float c = cos(a); float s = sin(a); return float2(c*p.x - s*p.y, s*p.x + c*p.y); }
+comp_4=`float3 hue(float h, float s)
+comp_5=`{
+comp_6=`  float3 k = abs(frac(h + float3(0.0, 0.66667, 0.33333))*6.0 - 3.0) - 1.0;
+comp_7=`  return (1.0 - s) + s*saturate(k);
+comp_8=`}
+comp_9=`float2 jview(float2 p)
+comp_10=`{
+comp_11=`  float2 s = rot2(p, q5) + float2(q9, q10);
+comp_12=`  float e = exp(-q4*q15);
+comp_13=`  float a = -q4*q16;
+comp_14=`  float2 w = 0.9*cmul(s, float2(e*cos(a), e*sin(a)));
+comp_15=`  float2 w2 = cmul(w, w);
+comp_16=`  return float2(q13, q14) + w - cmul(float2(q17, q18), w2) + cmul(float2(q24, q25), cmul(w2, w));
+comp_17=`}
+comp_18=`shader_body
+comp_19=`{
+comp_20=`  float ar = texsize.x*texsize.w;
+comp_21=`  float2 p = (uv - 0.5)*float2(ar, 1.0);
+comp_22=`  float r = length(p);
+comp_23=`  float t = time;
+comp_24=`  float2 c = float2(q2, q3);
+comp_25=`  float2 z = jview(p);
+comp_26=`  float2 t1 = 0.5*float2(cos(t*0.17), sin(t*0.13)) + float2(-0.1, 0.1);
+comp_27=`  float an = t*0.11 + q6*6.2832;
+comp_28=`  float2 nl = float2(cos(an), sin(an));
+comp_29=`  float m1 = 9.0;
+comp_30=`  float m2 = 9.0;
+comp_31=`  float m3 = 9.0;
+comp_32=`  float nu = 0.0;
+comp_33=`  float esc = 0.0;
+comp_34=`  for (int i = 0; i < 38; i++)
+comp_35=`  {
+comp_36=`    z = float2(z.x*z.x - z.y*z.y, 2.0*z.x*z.y) + c;
+comp_37=`    float d2 = dot(z, z);
+comp_38=`    float2 dz = z - t1;
+comp_39=`    m1 = min(m1, dot(dz, dz));
+comp_40=`    m2 = min(m2, abs(dot(z, nl) - 0.12));
+comp_41=`    m3 = min(m3, min(abs(z.x), abs(z.y)));
+comp_42=`    if (d2 > 1000.0)
+comp_43=`    {
+comp_44=`      nu = float(i) + 1.0 - log2(0.5*log2(d2));
+comp_45=`      esc = 1.0;
+comp_46=`      break;
+comp_47=`    }
+comp_48=`  }
+comp_49=`  float nc = nu - q4;
+comp_50=`  float f = frac(nc);
+comp_51=`  float cell = floor(nc);
+comp_52=`  float fw = min(length(float2(ddx(nc), ddy(nc))), 1.0);
+comp_53=`  float k1 = sqrt(m1);
+comp_54=`  float hs = frac(cell*0.61803 + 0.3);
+comp_55=`  float hv = frac(sin(cell*7.31 + 1.7)*9631.7);
+comp_56=`  float hb = 0.015 + 0.03*sin(q6*6.2832);
+comp_57=`  float jw = step(0.88, hs);
+comp_58=`  float hu = hb - 0.03 + 0.1*hs*(1.0 - jw)*1.13 + 0.6*jw;
+comp_59=`  float3 gold = float3(1.0, 0.76, 0.34);
+comp_60=`  float edge = min(f, 1.0 - f);
+comp_61=`  float lead = smoothstep(0.0, 0.06 + fw, edge);
+comp_62=`  float shade = (0.05 + 1.0*pow(sin(3.14159*f), 1.3))*(0.3 + 0.8*hv);
+comp_63=`  float3 pane = hue(hu, 1.0)*shade*lead;
+comp_64=`  float3 ext = pane*(0.8 + 0.6*smoothstep(10.0, 30.0, nu));
+comp_65=`  ext += gold*exp(-edge*edge*3000.0)*0.6*(1.0 - smoothstep(0.3, 1.0, fw));
+comp_66=`  ext += hue(hb + 0.58, 1.0)*exp(-m2*30.0)*0.8;
+comp_67=`  ext += gold*exp(-m3*45.0)*0.5;
+comp_68=`  ext += float3(1.0, 0.85, 0.55)*smoothstep(24.0, 38.0, nu)*0.5;
+comp_69=`  float aa = smoothstep(0.35, 0.9, fw);
+comp_70=`  ext = lerp(ext, float3(0.28, 0.09, 0.04)*(0.4 + 0.8*smoothstep(8.0, 26.0, nu)), aa);
+comp_71=`  float rb = k1*7.0;
+comp_72=`  float fr = frac(rb);
+comp_73=`  float hr = frac(sin(floor(rb)*17.13 + 3.7)*43758.5);
+comp_74=`  float fe = min(fr, 1.0 - fr);
+comp_75=`  float rsh = 0.08 + 1.0*pow(sin(3.14159*fr), 0.8);
+comp_76=`  float3 inn = hue(hb + 0.1*hr + 0.55*step(0.78, hr), 1.0)*rsh*smoothstep(0.0, 0.1, fe);
+comp_77=`  inn += gold*exp(-fe*fe*1200.0)*0.8;
+comp_78=`  inn *= 0.12 + 0.6*smoothstep(0.0, 1.0, 1.4 - k1);
+comp_79=`  inn += hue(hb + 0.58, 1.0)*exp(-m2*24.0)*0.7;
+comp_80=`  float3 col = lerp(inn, ext, esc);
+comp_81=`  float2 sg = rot2(p, t*0.02)*30.0;
+comp_82=`  float2 sid = floor(sg);
+comp_83=`  float4 sr = tex2D(sampler_pw_noise_lq, (sid + 0.5)/256.0);
+comp_84=`  float2 sd = frac(sg) - 0.5 - (sr.gb - 0.5)*0.6;
+comp_85=`  float spk = step(0.95, sr.r)*exp(-dot(sd, sd)*110.0)*(0.5 + 0.5*sin(t*(2.0 + 3.0*sr.a) + sr.b*40.0));
+comp_86=`  col += float3(1.0, 0.85, 0.6)*spk*0.7*(0.3 + 0.7*esc);
+comp_87=`  float2 ca = p/max(r, 0.001)*0.003*r;
+comp_88=`  float3 tr;
+comp_89=`  tr.r = tex2D(sampler_main, uv + ca).r;
+comp_90=`  tr.g = tex2D(sampler_main, uv).g;
+comp_91=`  tr.b = tex2D(sampler_main, uv - ca).b;
+comp_92=`  float3 b2 = GetBlur2(uv);
+comp_93=`  float3 b3 = GetBlur3(uv);
+comp_94=`  float wl = saturate(dot(tr, float3(0.3, 0.59, 0.11))*3.0);  col = col*(1.0 - 0.75*wl) + tr*1.1 + b2*0.12 + b3*0.12;
+comp_95=`  col *= 1.0 + 0.4*q1;
+comp_96=`  col = 1.0 - exp(-col*1.15);
+comp_97=`  col = lerp(col, col*col*(3.0 - 2.0*col), 0.6);
+comp_98=`  col *= lerp(0.4, 1.0, smoothstep(1.2, 0.3, r));
+comp_99=`  ret = saturate(col);
+comp_100=`}

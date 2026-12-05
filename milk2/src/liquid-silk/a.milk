@@ -1,8 +1,8 @@
-[preset00]
 MILKDROP_PRESET_VERSION=201
-PSVERSION=2
-PSVERSION_WARP=2
-PSVERSION_COMP=2
+PSVERSION=4
+PSVERSION_WARP=4
+PSVERSION_COMP=4
+[preset00]
 fRating=5.000000
 fGammaAdj=1.000000
 fDecay=0.980000
@@ -309,26 +309,27 @@ warp_51=`  float2 suv = uv - fl*float2(1.0/ar, 1.0)*0.012;
 warp_52=`  float3 prev = tex2D(sampler_main, suv).rgb;
 warp_53=`  ret = lerp(S, prev, 0.4);
 warp_54=`}
-comp_1=`shader_body
-comp_2=`{
-comp_3=`  float ar = texsize.x*texsize.w;
-comp_4=`  float2 p = (uv-0.5)*float2(ar,1);
-comp_5=`  float r = length(p);
-comp_6=`  float2 ca = p/max(r,0.001)*(0.0015 + 0.003*r + 0.002*q1)*float2(1.0/ar,1.0);
-comp_7=`  float3 c;
-comp_8=`  c.r = tex2D(sampler_main, uv + ca).r;
-comp_9=`  c.g = tex2D(sampler_main, uv).g;
-comp_10=`  c.b = tex2D(sampler_main, uv - ca).b;
-comp_11=`  float3 b1 = GetBlur1(uv);
-comp_12=`  float3 b2 = GetBlur2(uv);
-comp_13=`  float3 b3 = GetBlur3(uv);
-comp_14=`  float3 col = c + max(b1 - 0.5, 0.0)*0.5*(1.0 + q1) + b2*0.18 + b3*0.15;
-comp_15=`  col *= 1.0 + 0.16*q1;
-comp_16=`  col = col*col*(3.0 - 2.0*col)*0.6 + col*0.4;
-comp_17=`  float l = dot(col, float3(0.3,0.59,0.11));
-comp_18=`  col = lerp(float3(l,l,l), col, 1.4);
-comp_19=`  col *= lerp(0.65, 1.0, smoothstep(1.1, 0.25, r));
-comp_20=`  float dn = tex2D(sampler_pw_noise_lq, uv*texsize.xy/256.0).r - 0.5;
-comp_21=`  col += dn/160.0;
-comp_22=`  ret = saturate(col);
-comp_23=`}
+comp_1=`sampler sampler_pw_noise_lq;
+comp_2=`shader_body
+comp_3=`{
+comp_4=`  float ar = texsize.x*texsize.w;
+comp_5=`  float2 p = (uv-0.5)*float2(ar,1);
+comp_6=`  float r = length(p);
+comp_7=`  float2 ca = p/max(r,0.001)*(0.0015 + 0.003*r + 0.002*q1)*float2(1.0/ar,1.0);
+comp_8=`  float3 c;
+comp_9=`  c.r = tex2D(sampler_main, uv + ca).r;
+comp_10=`  c.g = tex2D(sampler_main, uv).g;
+comp_11=`  c.b = tex2D(sampler_main, uv - ca).b;
+comp_12=`  float3 b1 = GetBlur1(uv);
+comp_13=`  float3 b2 = GetBlur2(uv);
+comp_14=`  float3 b3 = GetBlur3(uv);
+comp_15=`  float3 col = c + max(b1 - 0.5, 0.0)*0.5*(1.0 + q1) + b2*0.18 + b3*0.15;
+comp_16=`  col *= 1.0 + 0.16*q1;
+comp_17=`  col = col*col*(3.0 - 2.0*col)*0.6 + col*0.4;
+comp_18=`  float l = dot(col, float3(0.3,0.59,0.11));
+comp_19=`  col = lerp(float3(l,l,l), col, 1.4);
+comp_20=`  col *= lerp(0.65, 1.0, smoothstep(1.1, 0.25, r));
+comp_21=`  float dn = tex2D(sampler_pw_noise_lq, uv*texsize.xy/256.0).r - 0.5;
+comp_22=`  col += dn/160.0;
+comp_23=`  ret = saturate(col);
+comp_24=`}

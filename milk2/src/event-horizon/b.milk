@@ -1,8 +1,8 @@
-[preset00]
 MILKDROP_PRESET_VERSION=201
-PSVERSION=2
-PSVERSION_WARP=2
-PSVERSION_COMP=2
+PSVERSION=4
+PSVERSION_WARP=4
+PSVERSION_COMP=4
+[preset00]
 fRating=5.000000
 fGammaAdj=1.000000
 fDecay=0.990000
@@ -355,86 +355,87 @@ warp_67=`  ret = prev*0.945 + inj*0.034*(1.0 + 1.6*q1)*(1.0 + 2.0*exp(-t*1.5));
 warp_68=`  ret *= smoothstep(1.25, 0.85, r)*0.5 + 0.5;
 warp_69=`  ret = max(ret - 0.004, 0.0);
 warp_70=`}
-comp_1=`float shock(float r, float R, float amp, float2 p)
-comp_2=`{
-comp_3=`  float nj = tex2Dlod(sampler_noise_hq, float4(p*0.9 + R*1.3, 0.0, 1.0)).x - 0.5;
-comp_4=`  float d = r - R*(1.0 + 0.55*nj);
-comp_5=`  float fr = exp(-d*d/(0.00012 + 0.0007*R*R));
-comp_6=`  float wake = exp(-max(-d, 0.0)*6.0)*step(d, 0.0)*0.07;
-comp_7=`  return (fr + wake)*amp;
-comp_8=`}
-comp_9=`shader_body
-comp_10=`{
-comp_11=`  float ar = texsize.x*texsize.w;
-comp_12=`  float2 c0 = float2(q13, q14);
-comp_13=`  float2 p = (uv - c0)*float2(ar, 1.0);
-comp_14=`  float r = length(p);
-comp_15=`  float t = time;
-comp_16=`  float2 ca = p/max(r, 0.001)*0.004*(0.3 + r);
-comp_17=`  float3 c;
-comp_18=`  c.r = tex2D(sampler_main, saturate(uv + ca/float2(ar, 1.0))).r;
-comp_19=`  c.g = tex2D(sampler_main, uv).g;
-comp_20=`  c.b = tex2D(sampler_main, saturate(uv - ca/float2(ar, 1.0))).b;
-comp_21=`  float3 b1 = GetBlur1(uv);
-comp_22=`  float3 b2 = GetBlur2(uv);
-comp_23=`  float3 b3 = GetBlur3(uv);
-comp_24=`  float3 gas = (c + (c - b1)*0.5)*1.3;
-comp_25=`  gas = max(gas, 0.0);
-comp_26=`  float3 glow = b1*0.12 + b2*0.2 + b3*0.3;
-comp_27=`  float3 back = float3(0.012, 0.02, 0.085)*smoothstep(1.3, 0.0, r) + float3(0.0, 0.0, 0.012);
-comp_28=`  float3 col = gas + glow + back;
-comp_29=`  float R1 = q11;
-comp_30=`  float R2 = 0.03 + 0.7*(1.0 - exp(-q7*1.5));
-comp_31=`  float R3 = 0.03 + 0.7*(1.0 - exp(-q8*1.5));
-comp_32=`  float A2 = exp(-q7*1.1);
-comp_33=`  float A3 = exp(-q8*1.1);
-comp_34=`  float3 sw = float3(shock(r*0.99, R1, q12, p), shock(r, R1, q12, p), shock(r*1.01, R1, q12, p));
-comp_35=`  sw += float3(shock(r*0.99, R2, A2, p), shock(r, R2, A2, p), shock(r*1.01, R2, A2, p));
-comp_36=`  sw += float3(shock(r*0.99, R3, A3, p), shock(r, R3, A3, p), shock(r*1.01, R3, A3, p));
-comp_37=`  col += sw*float3(0.55, 0.85, 1.25)*1.2;
-comp_38=`  float an = atan2(p.y, p.x) + 2.4*r + 0.35*sin(r*9.0 - t*1.3);
-comp_39=`  float cell = (an*0.159155 + 0.5)*30.0;
-comp_40=`  float cid = floor(cell);
-comp_41=`  float cf = frac(cell) - 0.5;
-comp_42=`  float4 rn = tex2Dlod(sampler_pw_noise_lq, float4((cid + 0.5)/256.0, 0.5, 0.0, 0.0));
-comp_43=`  float fz = get_fft(frac(cid*0.0333 + 0.5)*0.5);
-comp_44=`  float ln = 0.06 + 0.7*sqrt(fz)*(0.5 + rn.a) + 0.4*q1*rn.g;
-comp_45=`  float ray = exp(-cf*cf*45.0)*exp(-r/ln)*(0.4 + rn.r)/(1.0 + r*7.0);
-comp_46=`  float an2 = an*0.5 + q10;
-comp_47=`  float cf2 = frac((an2*0.159155 + 0.5)*7.0) - 0.5;
-comp_48=`  float ray2 = exp(-cf2*cf2*200.0)*exp(-r*2.4)*(0.25 + 0.7*q1)/(1.0 + r*5.0);
-comp_49=`  float cg = exp(-r*10.0)*0.5*(0.6 + q1) + exp(-r*34.0)*1.0*(0.7 + 0.6*q1) + exp(-r*110.0)*1.6*(0.6 + q1);
-comp_50=`  float3 hot = lerp(float3(0.25, 0.55, 1.0), float3(0.92, 0.96, 1.0), saturate(exp(-r*26.0)*(0.7 + q1)));
-comp_51=`  col += hot*cg*1.1 + float3(0.35, 0.55, 1.0)*(ray*1.0 + ray2*1.4)*(0.5 + 0.8*q1);
-comp_52=`  col += float3(0.5, 0.25, 1.0)*exp(-r*5.0)*(0.2 + 0.4*q1);
-comp_53=`  float3 st = float3(0.0, 0.0, 0.0);
-comp_54=`  for (int j = 0; j < 3; j++)
-comp_55=`  {
-comp_56=`    float fj = float(j);
-comp_57=`    float ph = frac(t*0.05 + fj/3.0);
-comp_58=`    float s = lerp(1.0, 2.4, ph);
-comp_59=`    float fade = sin(3.14159*ph);
-comp_60=`    float2 sp = p/s;
-comp_61=`    float N = 30.0 + 22.0*fj;
-comp_62=`    float2 gp = sp*N + fj*17.3;
-comp_63=`    float2 id = floor(gp);
-comp_64=`    float2 fr = frac(gp) - 0.5;
-comp_65=`    float4 rd = tex2Dlod(sampler_pw_noise_lq, float4((id + 0.5)/256.0, 0.0, 0.0));
-comp_66=`    float on = step(0.972, rd.r);
-comp_67=`    float2 o = (rd.gb - 0.5)*0.5;
-comp_68=`    float2 dd = fr - o;
-comp_69=`    float core = exp(-dot(dd, dd)*lerp(260.0, 100.0, rd.a));
-comp_70=`    float inten = (0.5 + 0.9*rd.a)*(1.0 + 0.4*sin(t*3.0 + rd.b*40.0)*q5);
-comp_71=`    float3 sc = lerp(float3(0.6, 0.9, 1.0), float3(0.95, 0.85, 1.0), rd.b);
-comp_72=`    st += on*fade*sc*inten*core;
-comp_73=`  }
-comp_74=`  col += st*1.3;
-comp_75=`  col *= 1.0 + 0.15*q1;
-comp_76=`  col = 1.0 - exp(-col*1.15);
-comp_77=`  float lw = dot(col, float3(0.3, 0.59, 0.11));
-comp_78=`  col += max(lw - 0.6, 0.0)*float3(0.1, 0.25, 0.5);
-comp_79=`  col = lerp(float3(lw, lw, lw), col, 1.3);
-comp_80=`  col = pow(saturate(col), float3(1.2, 1.15, 1.05));
-comp_81=`  col *= lerp(0.55, 1.0, smoothstep(1.1, 0.2, r));
-comp_82=`  ret = saturate(col);
-comp_83=`}
+comp_1=`sampler sampler_pw_noise_lq;
+comp_2=`float shock(float r, float R, float amp, float2 p)
+comp_3=`{
+comp_4=`  float nj = tex2Dlod(sampler_noise_hq, float4(p*0.9 + R*1.3, 0.0, 1.0)).x - 0.5;
+comp_5=`  float d = r - R*(1.0 + 0.55*nj);
+comp_6=`  float fr = exp(-d*d/(0.00012 + 0.0007*R*R));
+comp_7=`  float wake = exp(-max(-d, 0.0)*6.0)*step(d, 0.0)*0.07;
+comp_8=`  return (fr + wake)*amp;
+comp_9=`}
+comp_10=`shader_body
+comp_11=`{
+comp_12=`  float ar = texsize.x*texsize.w;
+comp_13=`  float2 c0 = float2(q13, q14);
+comp_14=`  float2 p = (uv - c0)*float2(ar, 1.0);
+comp_15=`  float r = length(p);
+comp_16=`  float t = time;
+comp_17=`  float2 ca = p/max(r, 0.001)*0.004*(0.3 + r);
+comp_18=`  float3 c;
+comp_19=`  c.r = tex2D(sampler_main, saturate(uv + ca/float2(ar, 1.0))).r;
+comp_20=`  c.g = tex2D(sampler_main, uv).g;
+comp_21=`  c.b = tex2D(sampler_main, saturate(uv - ca/float2(ar, 1.0))).b;
+comp_22=`  float3 b1 = GetBlur1(uv);
+comp_23=`  float3 b2 = GetBlur2(uv);
+comp_24=`  float3 b3 = GetBlur3(uv);
+comp_25=`  float3 gas = (c + (c - b1)*0.5)*1.3;
+comp_26=`  gas = max(gas, 0.0);
+comp_27=`  float3 glow = b1*0.12 + b2*0.2 + b3*0.3;
+comp_28=`  float3 back = float3(0.012, 0.02, 0.085)*smoothstep(1.3, 0.0, r) + float3(0.0, 0.0, 0.012);
+comp_29=`  float3 col = gas + glow + back;
+comp_30=`  float R1 = q11;
+comp_31=`  float R2 = 0.03 + 0.7*(1.0 - exp(-q7*1.5));
+comp_32=`  float R3 = 0.03 + 0.7*(1.0 - exp(-q8*1.5));
+comp_33=`  float A2 = exp(-q7*1.1);
+comp_34=`  float A3 = exp(-q8*1.1);
+comp_35=`  float3 sw = float3(shock(r*0.99, R1, q12, p), shock(r, R1, q12, p), shock(r*1.01, R1, q12, p));
+comp_36=`  sw += float3(shock(r*0.99, R2, A2, p), shock(r, R2, A2, p), shock(r*1.01, R2, A2, p));
+comp_37=`  sw += float3(shock(r*0.99, R3, A3, p), shock(r, R3, A3, p), shock(r*1.01, R3, A3, p));
+comp_38=`  col += sw*float3(0.55, 0.85, 1.25)*1.2;
+comp_39=`  float an = atan2(p.y, p.x) + 2.4*r + 0.35*sin(r*9.0 - t*1.3);
+comp_40=`  float cell = (an*0.159155 + 0.5)*30.0;
+comp_41=`  float cid = floor(cell);
+comp_42=`  float cf = frac(cell) - 0.5;
+comp_43=`  float4 rn = tex2Dlod(sampler_pw_noise_lq, float4((cid + 0.5)/256.0, 0.5, 0.0, 0.0));
+comp_44=`  float fz = get_fft(frac(cid*0.0333 + 0.5)*0.5);
+comp_45=`  float ln = 0.06 + 0.7*sqrt(fz)*(0.5 + rn.a) + 0.4*q1*rn.g;
+comp_46=`  float ray = exp(-cf*cf*45.0)*exp(-r/ln)*(0.4 + rn.r)/(1.0 + r*7.0);
+comp_47=`  float an2 = an*0.5 + q10;
+comp_48=`  float cf2 = frac((an2*0.159155 + 0.5)*7.0) - 0.5;
+comp_49=`  float ray2 = exp(-cf2*cf2*200.0)*exp(-r*2.4)*(0.25 + 0.7*q1)/(1.0 + r*5.0);
+comp_50=`  float cg = exp(-r*10.0)*0.5*(0.6 + q1) + exp(-r*34.0)*1.0*(0.7 + 0.6*q1) + exp(-r*110.0)*1.6*(0.6 + q1);
+comp_51=`  float3 hot = lerp(float3(0.25, 0.55, 1.0), float3(0.92, 0.96, 1.0), saturate(exp(-r*26.0)*(0.7 + q1)));
+comp_52=`  col += hot*cg*1.1 + float3(0.35, 0.55, 1.0)*(ray*1.0 + ray2*1.4)*(0.5 + 0.8*q1);
+comp_53=`  col += float3(0.5, 0.25, 1.0)*exp(-r*5.0)*(0.2 + 0.4*q1);
+comp_54=`  float3 st = float3(0.0, 0.0, 0.0);
+comp_55=`  for (int j = 0; j < 3; j++)
+comp_56=`  {
+comp_57=`    float fj = float(j);
+comp_58=`    float ph = frac(t*0.05 + fj/3.0);
+comp_59=`    float s = lerp(1.0, 2.4, ph);
+comp_60=`    float fade = sin(3.14159*ph);
+comp_61=`    float2 sp = p/s;
+comp_62=`    float N = 30.0 + 22.0*fj;
+comp_63=`    float2 gp = sp*N + fj*17.3;
+comp_64=`    float2 id = floor(gp);
+comp_65=`    float2 fr = frac(gp) - 0.5;
+comp_66=`    float4 rd = tex2Dlod(sampler_pw_noise_lq, float4((id + 0.5)/256.0, 0.0, 0.0));
+comp_67=`    float on = step(0.972, rd.r);
+comp_68=`    float2 o = (rd.gb - 0.5)*0.5;
+comp_69=`    float2 dd = fr - o;
+comp_70=`    float core = exp(-dot(dd, dd)*lerp(260.0, 100.0, rd.a));
+comp_71=`    float inten = (0.5 + 0.9*rd.a)*(1.0 + 0.4*sin(t*3.0 + rd.b*40.0)*q5);
+comp_72=`    float3 sc = lerp(float3(0.6, 0.9, 1.0), float3(0.95, 0.85, 1.0), rd.b);
+comp_73=`    st += on*fade*sc*inten*core;
+comp_74=`  }
+comp_75=`  col += st*1.3;
+comp_76=`  col *= 1.0 + 0.15*q1;
+comp_77=`  col = 1.0 - exp(-col*1.15);
+comp_78=`  float lw = dot(col, float3(0.3, 0.59, 0.11));
+comp_79=`  col += max(lw - 0.6, 0.0)*float3(0.1, 0.25, 0.5);
+comp_80=`  col = lerp(float3(lw, lw, lw), col, 1.3);
+comp_81=`  col = pow(saturate(col), float3(1.2, 1.15, 1.05));
+comp_82=`  col *= lerp(0.55, 1.0, smoothstep(1.1, 0.2, r));
+comp_83=`  ret = saturate(col);
+comp_84=`}
