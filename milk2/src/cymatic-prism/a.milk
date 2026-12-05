@@ -1,8 +1,8 @@
-[preset00]
 MILKDROP_PRESET_VERSION=201
-PSVERSION=2
-PSVERSION_WARP=2
-PSVERSION_COMP=2
+PSVERSION=4
+PSVERSION_WARP=4
+PSVERSION_COMP=4
+[preset00]
 fRating=5.000000
 fGammaAdj=1.000000
 fDecay=1.000000
@@ -249,148 +249,150 @@ per_frame_16=rn = int(rand(6))+1; n2 = if(go,rn,n2); m2 = if(go,rn+1+int(rand(4)
 per_frame_17=q1 = sg; q2 = n1; q3 = m1; q4 = n2; q5 = m2; q6 = mo; q7 = t1; q8 = t2;
 per_frame_18=q15 = min(time-lk, 3); q9 = ph; q10 = bs; q11 = tr; q12 = md; q13 = kf; q14 = ts;
 per_frame_19=q22 = aspecty/aspectx;
-warp_1=`static float H = 0.39;
-warp_2=`float fsq(float2 u, float n, float m)
-warp_3=`{
-warp_4=`  float a = 3.14159265*n;
-warp_5=`  float b = 3.14159265*m;
-warp_6=`  return 0.5*(cos(a*u.x)*cos(b*u.y) - cos(b*u.x)*cos(a*u.y));
-warp_7=`}
-warp_8=`float frad(float2 p, float n, float m)
-warp_9=`{
-warp_10=`  float rr = length(p)/H;
-warp_11=`  float mm = m - n + 1.0;
-warp_12=`  float an = atan2(p.y, p.x);
-warp_13=`  return cos(3.14159265*(n+1.0)*0.75*rr - mm*0.5)*cos(mm*an);
-warp_14=`}
-warp_15=`float W(float2 p)
-warp_16=`{
-warp_17=`  float2 u = p*(0.5/H) + 0.5;
-warp_18=`  float e = smoothstep(0.0, 1.0, q6);
-warp_19=`  float w1 = lerp(fsq(u,q2,q3), frad(p,q2,q3), q7);
-warp_20=`  float w2 = lerp(fsq(u,q4,q5), frad(p,q4,q5), q8);
-warp_21=`  return lerp(w1, w2, e);
-warp_22=`}
-warp_23=`float plate(float2 p)
-warp_24=`{
-warp_25=`  float tt = lerp(q7, q8, smoothstep(0.0, 1.0, q6));
-warp_26=`  float bx = length(max(abs(p) - (H-0.04), 0.0)) - 0.04;
-warp_27=`  return lerp(bx, length(p) - H, tt);
-warp_28=`}
-warp_29=`shader_body
-warp_30=`{
-warp_31=`  float ar = texsize.x*texsize.w;
-warp_32=`  float2 asp = float2(ar, 1.0);
-warp_33=`  float2 p = (uv_orig - 0.5)*asp;
-warp_34=`  float w0 = W(p);
-warp_35=`  float e0 = 0.004;
-warp_36=`  float2 g = float2(W(p + float2(e0,0.0)) - w0, W(p + float2(0.0,e0)) - w0)/e0;
-warp_37=`  float gl = max(length(g), 1.0);
-warp_38=`  float2 dir = g*sign(w0)/gl;
-warp_39=`  float2 nz = tex2D(sampler_noise_mq, uv*2.5 + float2(0.0, q14*0.05)).xy - 0.5;
-warp_40=`  float sp = 0.0045*(0.5 + 2.5*q1 + 1.5*q13)*saturate(abs(w0)*3.0 + 0.2);
-warp_41=`  float2 duv = (dir*sp + nz*0.0035*(0.3 + 3.0*q13)) / asp;
-warp_42=`  float4 old = tex2D(sampler_main, uv + duv);
-warp_43=`  float4 gr = tex2D(sampler_pw_noise_lq, uv*texsize.xy/256.0 + rand_frame.xy);
-warp_44=`  float tt = lerp(q7, q8, smoothstep(0.0, 1.0, q6));
-warp_45=`  float M = smoothstep(0.6, 2.0, length(g))*exp(-pow(w0/(gl*0.0075), 2.0))*lerp(1.0, smoothstep(0.02, 0.09, length(p)), tt);
-warp_46=`  float dP = plate(p);
-warp_47=`  float inside = 1.0 - smoothstep(-0.035, -0.008, dP);
-warp_48=`  float L = old.z;
-warp_49=`  float absorb = L*M*0.55;
-warp_50=`  L = L*0.992 - absorb - 0.0015;
-warp_51=`  float sprinkle = step(0.9992 - 0.012*q13, gr.y)*(0.35 + 0.6*gr.z);
-warp_52=`  L = L + sprinkle*(0.06 + 0.9*q13)*0.5;
-warp_53=`  float D = old.x;
-warp_54=`  D = D*lerp(0.945, 0.975, M) - 0.003;
-warp_55=`  D = D + M*(0.085*gr.x*gr.x + 0.6*absorb);
-warp_56=`  float heat = M*(q1*0.9 + q13*0.6)*saturate(D*2.0);
-warp_57=`  ret = float3(saturate(D), saturate(heat), saturate(L))*inside;
-warp_58=`}
-comp_1=`static float H = 0.39;
-comp_2=`float fsq(float2 u, float n, float m)
-comp_3=`{
-comp_4=`  float a = 3.14159265*n;
-comp_5=`  float b = 3.14159265*m;
-comp_6=`  return 0.5*(cos(a*u.x)*cos(b*u.y) - cos(b*u.x)*cos(a*u.y));
-comp_7=`}
-comp_8=`float frad(float2 p, float n, float m)
-comp_9=`{
-comp_10=`  float rr = length(p)/H;
-comp_11=`  float mm = m - n + 1.0;
-comp_12=`  float an = atan2(p.y, p.x);
-comp_13=`  return cos(3.14159265*(n+1.0)*0.75*rr - mm*0.5)*cos(mm*an);
-comp_14=`}
-comp_15=`float W(float2 p)
-comp_16=`{
-comp_17=`  float2 u = p*(0.5/H) + 0.5;
-comp_18=`  float e = smoothstep(0.0, 1.0, q6);
-comp_19=`  float w1 = lerp(fsq(u,q2,q3), frad(p,q2,q3), q7);
-comp_20=`  float w2 = lerp(fsq(u,q4,q5), frad(p,q4,q5), q8);
-comp_21=`  return lerp(w1, w2, e);
-comp_22=`}
-comp_23=`float plate(float2 p)
-comp_24=`{
-comp_25=`  float tt = lerp(q7, q8, smoothstep(0.0, 1.0, q6));
-comp_26=`  float bx = length(max(abs(p) - (H-0.04), 0.0)) - 0.04;
-comp_27=`  return lerp(bx, length(p) - H, tt);
-comp_28=`}
-comp_29=`shader_body
-comp_30=`{
-comp_31=`  float ar = texsize.x*texsize.w;
-comp_32=`  float2 asp = float2(ar, 1.0);
-comp_33=`  float2 p = (uv - 0.5)*asp;
-comp_34=`  float w0 = W(p);
-comp_35=`  float e0 = 0.003;
-comp_36=`  float2 g = float2(W(p + float2(e0,0.0)) - w0, W(p + float2(0.0,e0)) - w0)/e0;
-comp_37=`  float gl = max(length(g), 1.0);
-comp_38=`  float dP = plate(p);
-comp_39=`  float rr = length(p);
-comp_40=`  float amp = 0.55 + 0.45*cos(q9);
-comp_41=`  float sgn = smoothstep(-0.5, 0.5, w0);
-comp_42=`  float3 teal = float3(0.02, 0.26, 0.30);
-comp_43=`  float3 vio = float3(0.30, 0.07, 0.55);
-comp_44=`  float3 pc = lerp(teal, vio, sgn);
-comp_45=`  float ff = get_fft(0.02 + 0.3*saturate(rr/0.45));
-comp_46=`  float aw = saturate(abs(w0)*1.6);
-comp_47=`  float band = pow(0.5 + 0.5*cos(w0*14.0 + q9*0.6), 6.0);
-comp_48=`  float3 base = pc*(0.05 + 0.55*aw*aw*amp + 0.22*band*aw)*(1.0 + 2.2*ff + 0.6*q1);
-comp_49=`  base *= 1.0 - 0.65*smoothstep(0.05, 0.5, rr);
-comp_50=`  float lb = exp(-pow((p.x*0.8 + p.y*0.6 - 0.12 + 0.12*sin(time*0.15))/0.10, 2.0));
-comp_51=`  base += float3(0.05, 0.06, 0.10)*lb*(1.0 - smoothstep(-0.2, 0.02, dP));
-comp_52=`  float2 cs = p*(0.006 + 0.010*q1 + 0.006*q13)/asp;
-comp_53=`  float Dr = tex2D(sampler_fc_main, uv + cs).x;
-comp_54=`  float4 mn = tex2D(sampler_fc_main, uv);
-comp_55=`  float Db = tex2D(sampler_fc_main, uv - cs).x;
-comp_56=`  float3 b1 = GetBlur1(uv);
-comp_57=`  float3 b2 = GetBlur2(uv);
-comp_58=`  float3 b3 = GetBlur3(uv);
-comp_59=`  float grn = tex2D(sampler_pw_noise_lq, uv*texsize.xy/256.0 + 0.37).x;
-comp_60=`  float gk = 0.35 + 1.5*grn*grn;
-comp_61=`  float lineC = smoothstep(0.6, 2.0, length(g))*exp(-pow(w0/(gl*0.0030), 2.0));
-comp_62=`  float3 sand = float3(Dr, mn.x, Db)*gk;
-comp_63=`  float3 col = base;
-comp_64=`  col += float3(1.00, 0.70, 0.24)*sand*2.3*(1.0 + 0.9*q1);
-comp_65=`  col += float3(1.0, 0.92, 0.72)*mn.y*mn.x*gk*1.4;
-comp_66=`  col += float3(1.0, 0.8, 0.45)*lineC*0.10*(0.5 + mn.x);
-comp_67=`  float spark = step(0.975 - 0.02*q11, grn)*mn.x;
-comp_68=`  col += float3(1.0, 0.95, 0.8)*spark*(0.8 + 1.6*q11);
-comp_69=`  col += float3(0.9, 0.8, 0.6)*mn.z*gk*0.45;
-comp_70=`  col += float3(1.0, 0.58, 0.20)*(b1.x*0.6 + b2.x*1.3 + b3.x*1.2)*(1.0 + 0.6*q1);
-comp_71=`  col += float3(0.30, 0.18, 0.55)*b3.x*0.3;
-comp_72=`  float inside = 1.0 - smoothstep(-0.004, 0.003, dP);
-comp_73=`  float pang = abs(atan2(p.x, -p.y))/3.14159265;
-comp_74=`  float fa = get_fft(0.005 + 0.3*pang*pang);
-comp_75=`  float rim = exp(-pow((dP + 0.002)/0.004, 2.0));
-comp_76=`  float3 rc = lerp(float3(0.20, 0.75, 0.80), float3(1.0, 0.75, 0.35), saturate(fa*3.0));
-comp_77=`  col = col*inside + rc*rim*(0.10 + 1.3*fa + 0.5*q1);
-comp_78=`  float rw = exp(-pow((rr - 0.55*(1.0 - exp(-q15*2.4)))/0.03, 2.0))*exp(-q15*2.6);
-comp_79=`  col += (float3(0.30, 0.20, 0.70) + float3(0.8, 0.5, 0.15)*mn.x)*rw*0.6*inside;
-comp_80=`  float outg = exp(-max(dP, 0.0)*14.0);
-comp_81=`  col += (1.0 - inside)*(float3(0.003, 0.004, 0.010) + float3(0.04, 0.02, 0.08)*outg*(0.4 + q1));
-comp_82=`  float2 vq = (uv - 0.5)*asp;
-comp_83=`  col *= 1.0 - 0.6*smoothstep(0.4, 1.1, length(vq));
-comp_84=`  col = 1.0 - exp(-col*1.7);
-comp_85=`  col = pow(col, float3(0.92, 0.95, 1.0));
-comp_86=`  ret = col;
-comp_87=`}
+warp_1=`sampler sampler_pw_noise_lq;
+warp_2=`static float H = 0.39;
+warp_3=`float fsq(float2 u, float n, float m)
+warp_4=`{
+warp_5=`  float a = 3.14159265*n;
+warp_6=`  float b = 3.14159265*m;
+warp_7=`  return 0.5*(cos(a*u.x)*cos(b*u.y) - cos(b*u.x)*cos(a*u.y));
+warp_8=`}
+warp_9=`float frad(float2 p, float n, float m)
+warp_10=`{
+warp_11=`  float rr = length(p)/H;
+warp_12=`  float mm = m - n + 1.0;
+warp_13=`  float an = atan2(p.y, p.x);
+warp_14=`  return cos(3.14159265*(n+1.0)*0.75*rr - mm*0.5)*cos(mm*an);
+warp_15=`}
+warp_16=`float W(float2 p)
+warp_17=`{
+warp_18=`  float2 u = p*(0.5/H) + 0.5;
+warp_19=`  float e = smoothstep(0.0, 1.0, q6);
+warp_20=`  float w1 = lerp(fsq(u,q2,q3), frad(p,q2,q3), q7);
+warp_21=`  float w2 = lerp(fsq(u,q4,q5), frad(p,q4,q5), q8);
+warp_22=`  return lerp(w1, w2, e);
+warp_23=`}
+warp_24=`float plate(float2 p)
+warp_25=`{
+warp_26=`  float tt = lerp(q7, q8, smoothstep(0.0, 1.0, q6));
+warp_27=`  float bx = length(max(abs(p) - (H-0.04), 0.0)) - 0.04;
+warp_28=`  return lerp(bx, length(p) - H, tt);
+warp_29=`}
+warp_30=`shader_body
+warp_31=`{
+warp_32=`  float ar = texsize.x*texsize.w;
+warp_33=`  float2 asp = float2(ar, 1.0);
+warp_34=`  float2 p = (uv_orig - 0.5)*asp;
+warp_35=`  float w0 = W(p);
+warp_36=`  float e0 = 0.004;
+warp_37=`  float2 g = float2(W(p + float2(e0,0.0)) - w0, W(p + float2(0.0,e0)) - w0)/e0;
+warp_38=`  float gl = max(length(g), 1.0);
+warp_39=`  float2 dir = g*sign(w0)/gl;
+warp_40=`  float2 nz = tex2D(sampler_noise_mq, uv*2.5 + float2(0.0, q14*0.05)).xy - 0.5;
+warp_41=`  float sp = 0.0045*(0.5 + 2.5*q1 + 1.5*q13)*saturate(abs(w0)*3.0 + 0.2);
+warp_42=`  float2 duv = (dir*sp + nz*0.0035*(0.3 + 3.0*q13)) / asp;
+warp_43=`  float4 old = tex2D(sampler_main, uv + duv);
+warp_44=`  float4 gr = tex2D(sampler_pw_noise_lq, uv*texsize.xy/256.0 + rand_frame.xy);
+warp_45=`  float tt = lerp(q7, q8, smoothstep(0.0, 1.0, q6));
+warp_46=`  float M = smoothstep(0.6, 2.0, length(g))*exp(-pow(w0/(gl*0.0075), 2.0))*lerp(1.0, smoothstep(0.02, 0.09, length(p)), tt);
+warp_47=`  float dP = plate(p);
+warp_48=`  float inside = 1.0 - smoothstep(-0.035, -0.008, dP);
+warp_49=`  float L = old.z;
+warp_50=`  float absorb = L*M*0.55;
+warp_51=`  L = L*0.992 - absorb - 0.0015;
+warp_52=`  float sprinkle = step(0.9992 - 0.012*q13, gr.y)*(0.35 + 0.6*gr.z);
+warp_53=`  L = L + sprinkle*(0.06 + 0.9*q13)*0.5;
+warp_54=`  float D = old.x;
+warp_55=`  D = D*lerp(0.945, 0.975, M) - 0.003;
+warp_56=`  D = D + M*(0.085*gr.x*gr.x + 0.6*absorb);
+warp_57=`  float heat = M*(q1*0.9 + q13*0.6)*saturate(D*2.0);
+warp_58=`  ret = float3(saturate(D), saturate(heat), saturate(L))*inside;
+warp_59=`}
+comp_1=`sampler sampler_pw_noise_lq;
+comp_2=`static float H = 0.39;
+comp_3=`float fsq(float2 u, float n, float m)
+comp_4=`{
+comp_5=`  float a = 3.14159265*n;
+comp_6=`  float b = 3.14159265*m;
+comp_7=`  return 0.5*(cos(a*u.x)*cos(b*u.y) - cos(b*u.x)*cos(a*u.y));
+comp_8=`}
+comp_9=`float frad(float2 p, float n, float m)
+comp_10=`{
+comp_11=`  float rr = length(p)/H;
+comp_12=`  float mm = m - n + 1.0;
+comp_13=`  float an = atan2(p.y, p.x);
+comp_14=`  return cos(3.14159265*(n+1.0)*0.75*rr - mm*0.5)*cos(mm*an);
+comp_15=`}
+comp_16=`float W(float2 p)
+comp_17=`{
+comp_18=`  float2 u = p*(0.5/H) + 0.5;
+comp_19=`  float e = smoothstep(0.0, 1.0, q6);
+comp_20=`  float w1 = lerp(fsq(u,q2,q3), frad(p,q2,q3), q7);
+comp_21=`  float w2 = lerp(fsq(u,q4,q5), frad(p,q4,q5), q8);
+comp_22=`  return lerp(w1, w2, e);
+comp_23=`}
+comp_24=`float plate(float2 p)
+comp_25=`{
+comp_26=`  float tt = lerp(q7, q8, smoothstep(0.0, 1.0, q6));
+comp_27=`  float bx = length(max(abs(p) - (H-0.04), 0.0)) - 0.04;
+comp_28=`  return lerp(bx, length(p) - H, tt);
+comp_29=`}
+comp_30=`shader_body
+comp_31=`{
+comp_32=`  float ar = texsize.x*texsize.w;
+comp_33=`  float2 asp = float2(ar, 1.0);
+comp_34=`  float2 p = (uv - 0.5)*asp;
+comp_35=`  float w0 = W(p);
+comp_36=`  float e0 = 0.003;
+comp_37=`  float2 g = float2(W(p + float2(e0,0.0)) - w0, W(p + float2(0.0,e0)) - w0)/e0;
+comp_38=`  float gl = max(length(g), 1.0);
+comp_39=`  float dP = plate(p);
+comp_40=`  float rr = length(p);
+comp_41=`  float amp = 0.55 + 0.45*cos(q9);
+comp_42=`  float sgn = smoothstep(-0.5, 0.5, w0);
+comp_43=`  float3 teal = float3(0.02, 0.26, 0.30);
+comp_44=`  float3 vio = float3(0.30, 0.07, 0.55);
+comp_45=`  float3 pc = lerp(teal, vio, sgn);
+comp_46=`  float ff = get_fft(0.02 + 0.3*saturate(rr/0.45));
+comp_47=`  float aw = saturate(abs(w0)*1.6);
+comp_48=`  float band = pow(0.5 + 0.5*cos(w0*14.0 + q9*0.6), 6.0);
+comp_49=`  float3 base = pc*(0.05 + 0.55*aw*aw*amp + 0.22*band*aw)*(1.0 + 2.2*ff + 0.6*q1);
+comp_50=`  base *= 1.0 - 0.65*smoothstep(0.05, 0.5, rr);
+comp_51=`  float lb = exp(-pow((p.x*0.8 + p.y*0.6 - 0.12 + 0.12*sin(time*0.15))/0.10, 2.0));
+comp_52=`  base += float3(0.05, 0.06, 0.10)*lb*(1.0 - smoothstep(-0.2, 0.02, dP));
+comp_53=`  float2 cs = p*(0.006 + 0.010*q1 + 0.006*q13)/asp;
+comp_54=`  float Dr = tex2D(sampler_fc_main, uv + cs).x;
+comp_55=`  float4 mn = tex2D(sampler_fc_main, uv);
+comp_56=`  float Db = tex2D(sampler_fc_main, uv - cs).x;
+comp_57=`  float3 b1 = GetBlur1(uv);
+comp_58=`  float3 b2 = GetBlur2(uv);
+comp_59=`  float3 b3 = GetBlur3(uv);
+comp_60=`  float grn = tex2D(sampler_pw_noise_lq, uv*texsize.xy/256.0 + 0.37).x;
+comp_61=`  float gk = 0.35 + 1.5*grn*grn;
+comp_62=`  float lineC = smoothstep(0.6, 2.0, length(g))*exp(-pow(w0/(gl*0.0030), 2.0));
+comp_63=`  float3 sand = float3(Dr, mn.x, Db)*gk;
+comp_64=`  float3 col = base;
+comp_65=`  col += float3(1.00, 0.70, 0.24)*sand*2.3*(1.0 + 0.9*q1);
+comp_66=`  col += float3(1.0, 0.92, 0.72)*mn.y*mn.x*gk*1.4;
+comp_67=`  col += float3(1.0, 0.8, 0.45)*lineC*0.10*(0.5 + mn.x);
+comp_68=`  float spark = step(0.975 - 0.02*q11, grn)*mn.x;
+comp_69=`  col += float3(1.0, 0.95, 0.8)*spark*(0.8 + 1.6*q11);
+comp_70=`  col += float3(0.9, 0.8, 0.6)*mn.z*gk*0.45;
+comp_71=`  col += float3(1.0, 0.58, 0.20)*(b1.x*0.6 + b2.x*1.3 + b3.x*1.2)*(1.0 + 0.6*q1);
+comp_72=`  col += float3(0.30, 0.18, 0.55)*b3.x*0.3;
+comp_73=`  float inside = 1.0 - smoothstep(-0.004, 0.003, dP);
+comp_74=`  float pang = abs(atan2(p.x, -p.y))/3.14159265;
+comp_75=`  float fa = get_fft(0.005 + 0.3*pang*pang);
+comp_76=`  float rim = exp(-pow((dP + 0.002)/0.004, 2.0));
+comp_77=`  float3 rc = lerp(float3(0.20, 0.75, 0.80), float3(1.0, 0.75, 0.35), saturate(fa*3.0));
+comp_78=`  col = col*inside + rc*rim*(0.10 + 1.3*fa + 0.5*q1);
+comp_79=`  float rw = exp(-pow((rr - 0.55*(1.0 - exp(-q15*2.4)))/0.03, 2.0))*exp(-q15*2.6);
+comp_80=`  col += (float3(0.30, 0.20, 0.70) + float3(0.8, 0.5, 0.15)*mn.x)*rw*0.6*inside;
+comp_81=`  float outg = exp(-max(dP, 0.0)*14.0);
+comp_82=`  col += (1.0 - inside)*(float3(0.003, 0.004, 0.010) + float3(0.04, 0.02, 0.08)*outg*(0.4 + q1));
+comp_83=`  float2 vq = (uv - 0.5)*asp;
+comp_84=`  col *= 1.0 - 0.6*smoothstep(0.4, 1.1, length(vq));
+comp_85=`  col = 1.0 - exp(-col*1.7);
+comp_86=`  col = pow(col, float3(0.92, 0.95, 1.0));
+comp_87=`  ret = col;
+comp_88=`}
