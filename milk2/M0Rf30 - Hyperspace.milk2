@@ -1,4 +1,4 @@
-Created with MILKDROP 3.37 on 13/10/2026 at 01:35:43
+Created with MILKDROP 3.37 on 05/12/2026 at 19:47:32
 github.com/M0Rf30/lactea
 
 blending_pattern=cercle
@@ -86,32 +86,6 @@ b1x=1.000000
 b2x=1.000000
 b3x=1.000000
 b1ed=0.250000
-wavecode_0_enabled=0
-wavecode_0_samples=512
-wavecode_0_sep=0
-wavecode_0_bSpectrum=0
-wavecode_0_bUseDots=0
-wavecode_0_bDrawThick=0
-wavecode_0_bAdditive=0
-wavecode_0_scaling=1.000000
-wavecode_0_smoothing=0.500000
-wavecode_0_r=1.000000
-wavecode_0_g=1.000000
-wavecode_0_b=1.000000
-wavecode_0_a=1.000000
-wavecode_1_enabled=0
-wavecode_1_samples=512
-wavecode_1_sep=0
-wavecode_1_bSpectrum=0
-wavecode_1_bUseDots=0
-wavecode_1_bDrawThick=0
-wavecode_1_bAdditive=0
-wavecode_1_scaling=1.000000
-wavecode_1_smoothing=0.500000
-wavecode_1_r=1.000000
-wavecode_1_g=1.000000
-wavecode_1_b=1.000000
-wavecode_1_a=1.000000
 wavecode_2_enabled=0
 wavecode_2_samples=512
 wavecode_2_sep=0
@@ -138,6 +112,41 @@ wavecode_3_r=1.000000
 wavecode_3_g=1.000000
 wavecode_3_b=1.000000
 wavecode_3_a=1.000000
+wavecode_0_enabled=1
+wavecode_0_samples=512
+wavecode_0_sep=0
+wavecode_0_bSpectrum=0
+wavecode_0_bUseDots=0
+wavecode_0_bDrawThick=1
+wavecode_0_bAdditive=1
+wavecode_0_scaling=1.000000
+wavecode_0_smoothing=0.500000
+wavecode_0_r=0.400000
+wavecode_0_g=0.800000
+wavecode_0_b=1.000000
+wavecode_0_a=0.800000
+wave_0_per_frame1=t1 = q22; t2 = 0.06 + 0.04*q1 + 0.04*q19; t3 = q10*6.2832;
+wave_0_per_point1=s = sample*6.28318 + t3; rr = t2 + 0.45*value1;
+wave_0_per_point2=x = q8 + rr*cos(s)*t1; y = 1 - q9 + rr*sin(s);
+wave_0_per_point3=k = 0.5 + 0.5*sin(sample*12.566 + time*1.7);
+wave_0_per_point4=r = 0.25 + 0.75*k; g = 0.75 - 0.45*k; b = 1; a = 1.0;
+wavecode_1_enabled=1
+wavecode_1_samples=128
+wavecode_1_sep=0
+wavecode_1_bSpectrum=1
+wavecode_1_bUseDots=0
+wavecode_1_bDrawThick=1
+wavecode_1_bAdditive=1
+wavecode_1_scaling=1.000000
+wavecode_1_smoothing=0.500000
+wavecode_1_r=1.000000
+wavecode_1_g=0.350000
+wavecode_1_b=0.900000
+wavecode_1_a=0.700000
+wave_1_per_frame1=t1 = q22; t3 = q10*6.2832;
+wave_1_per_point1=s = sample*6.28318 + t3; rr = 0.14 + 2.2*value1*(0.4 + 0.6*sample);
+wave_1_per_point2=x = q8 + rr*cos(s)*t1; y = 1 - q9 + rr*sin(s);
+wave_1_per_point3=r = 1.0; g = 0.35 + 0.5*sample; b = 1.0 - 0.3*sample; a = 0.9;
 shapecode_0_enabled=0
 shapecode_0_sides=4
 shapecode_0_additive=0
@@ -262,6 +271,7 @@ per_frame_25=q1 = kick; q2 = zacc; q3 = thr; q4 = g; q5 = sb; q6 = 0.03 + ringt*
 per_frame_26=q8 = cxn; q9 = cyn; q10 = racc; q11 = st; q12 = sm; q13 = pow(0.945, 60*dt);
 per_frame_27=q14 = cxo; q15 = cyo; q16 = 6.2831853*om*dt; q17 = zf; q18 = kap; q19 = jump;
 per_frame_28=monitor = kick;
+per_frame_29=q22 = aspecty/aspectx;
 warp_1=`shader_body
 warp_2=`{
 warp_3=`  float ar = texsize.x*texsize.w;
@@ -435,32 +445,6 @@ b1x=1.000000
 b2x=1.000000
 b3x=1.000000
 b1ed=0.250000
-wavecode_0_enabled=0
-wavecode_0_samples=512
-wavecode_0_sep=0
-wavecode_0_bSpectrum=0
-wavecode_0_bUseDots=0
-wavecode_0_bDrawThick=0
-wavecode_0_bAdditive=0
-wavecode_0_scaling=1.000000
-wavecode_0_smoothing=0.500000
-wavecode_0_r=1.000000
-wavecode_0_g=1.000000
-wavecode_0_b=1.000000
-wavecode_0_a=1.000000
-wavecode_1_enabled=0
-wavecode_1_samples=512
-wavecode_1_sep=0
-wavecode_1_bSpectrum=0
-wavecode_1_bUseDots=0
-wavecode_1_bDrawThick=0
-wavecode_1_bAdditive=0
-wavecode_1_scaling=1.000000
-wavecode_1_smoothing=0.500000
-wavecode_1_r=1.000000
-wavecode_1_g=1.000000
-wavecode_1_b=1.000000
-wavecode_1_a=1.000000
 wavecode_2_enabled=0
 wavecode_2_samples=512
 wavecode_2_sep=0
@@ -487,6 +471,41 @@ wavecode_3_r=1.000000
 wavecode_3_g=1.000000
 wavecode_3_b=1.000000
 wavecode_3_a=1.000000
+wavecode_0_enabled=1
+wavecode_0_samples=512
+wavecode_0_sep=0
+wavecode_0_bSpectrum=0
+wavecode_0_bUseDots=0
+wavecode_0_bDrawThick=1
+wavecode_0_bAdditive=1
+wavecode_0_scaling=1.000000
+wavecode_0_smoothing=0.500000
+wavecode_0_r=1.000000
+wavecode_0_g=0.500000
+wavecode_0_b=0.150000
+wavecode_0_a=0.800000
+wave_0_per_frame1=t1 = q22; t2 = 0.07 + 0.04*q1 + 0.04*q16; t3 = q3*3.0;
+wave_0_per_point1=s = sample*6.28318 + t3; rr = t2 + 0.30*value1;
+wave_0_per_point2=x = q8 + rr*cos(s)*t1; y = 1 - q9 + rr*sin(s);
+wave_0_per_point3=k = 0.5 + 0.5*sin(sample*18.85 + time*1.3);
+wave_0_per_point4=r = 1.0; g = 0.35 + 0.5*k; b = 0.08 + 0.35*k*k; a = 0.6;
+wavecode_1_enabled=1
+wavecode_1_samples=512
+wavecode_1_sep=0
+wavecode_1_bSpectrum=0
+wavecode_1_bUseDots=0
+wavecode_1_bDrawThick=1
+wavecode_1_bAdditive=1
+wavecode_1_scaling=1.000000
+wavecode_1_smoothing=0.500000
+wavecode_1_r=1.000000
+wavecode_1_g=0.800000
+wavecode_1_b=0.400000
+wavecode_1_a=0.700000
+wave_1_per_frame1=t1 = q22; t2 = time*0.21; t4 = cos(t2); t5 = sin(t2);
+wave_1_per_point1=u = (sample - 0.5)*1.5; v = 0.28*value2;
+wave_1_per_point2=x = q8 + (u*t4 - v*t5)*t1; y = 1 - q9 + u*t5 + v*t4;
+wave_1_per_point3=e = 1 - abs(sample*2 - 1); r = 1; g = 0.55 + 0.4*e; b = 0.15 + 0.5*e*e; a = 0.7*e + 0.15;
 shapecode_0_enabled=0
 shapecode_0_sides=4
 shapecode_0_additive=0
@@ -612,6 +631,7 @@ per_frame_26=q8 = cxn; q9 = cyn; q10 = vel; q11 = st; q12 = sm; q13 = pow(0.935,
 per_frame_27=q14 = vel*dt/0.4; q15 = 6.2831853*om*dt; q16 = jump; q17 = ph1; q18 = ph2; q19 = bamp;
 per_frame_28=q20 = cxo; q21 = cyo;
 per_frame_29=monitor = kick;
+per_frame_30=q22 = aspecty/aspectx;
 warp_1=`shader_body
 warp_2=`{
 warp_3=`  float ar = texsize.x*texsize.w;

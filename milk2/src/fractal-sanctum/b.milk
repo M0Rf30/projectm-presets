@@ -72,58 +72,85 @@ b1x=1.000000
 b2x=1.000000
 b3x=1.000000
 b1ed=0.250000
-wavecode_0_enabled=0
+wavecode_0_enabled=1
 wavecode_0_samples=512
 wavecode_0_sep=0
 wavecode_0_bSpectrum=0
 wavecode_0_bUseDots=0
-wavecode_0_bDrawThick=0
-wavecode_0_bAdditive=0
+wavecode_0_bDrawThick=1
+wavecode_0_bAdditive=1
 wavecode_0_scaling=1.000000
-wavecode_0_smoothing=0.500000
-wavecode_0_r=1.000000
-wavecode_0_g=1.000000
+wavecode_0_smoothing=0.550000
+wavecode_0_r=0.500000
+wavecode_0_g=0.900000
 wavecode_0_b=1.000000
 wavecode_0_a=1.000000
-wavecode_1_enabled=0
+wave_0_per_frame1=t1 = q11; t2 = 0.15 + 0.04*q1; t3 = q3 + time*0.1;
+wave_0_per_point1=ang = sample*6.2831853 + t3;
+wave_0_per_point2=env = min(1, min(sample, 1-sample)*10);
+wave_0_per_point3=rr = t2 + (value1*0.16 + 0.008*sin(ang*5))*env;
+wave_0_per_point4=x = 0.5 + rr*cos(ang)*t1; y = 0.5 + rr*sin(ang);
+wave_0_per_point5=h = 0.5 + 0.5*sin(sample*6.2831853*2 + time*0.4);
+wave_0_per_point6=r = 0.35 + 0.65*h; g = 0.85 - 0.1*h; b = 1 - 0.7*h;
+wave_0_per_point7=a = 0.55 + 0.25*q1;
+wavecode_1_enabled=1
 wavecode_1_samples=512
 wavecode_1_sep=0
 wavecode_1_bSpectrum=0
 wavecode_1_bUseDots=0
-wavecode_1_bDrawThick=0
-wavecode_1_bAdditive=0
+wavecode_1_bDrawThick=1
+wavecode_1_bAdditive=1
 wavecode_1_scaling=1.000000
-wavecode_1_smoothing=0.500000
+wavecode_1_smoothing=0.550000
 wavecode_1_r=1.000000
-wavecode_1_g=1.000000
-wavecode_1_b=1.000000
+wavecode_1_g=0.700000
+wavecode_1_b=0.300000
 wavecode_1_a=1.000000
-wavecode_2_enabled=0
-wavecode_2_samples=512
+wave_1_per_frame1=t1 = q11; t2 = 0.25 + 0.04*q1; t3 = -q3*0.5 - time*0.17;
+wave_1_per_point1=ang = sample*6.2831853 + t3;
+wave_1_per_point2=env = min(1, min(sample, 1-sample)*10);
+wave_1_per_point3=rr = t2 + (value2*0.18 + 0.01*sin(ang*7))*env;
+wave_1_per_point4=x = 0.5 + rr*cos(ang)*t1; y = 0.5 + rr*sin(ang);
+wave_1_per_point5=r = 1; g = 0.62 + 0.3*min(abs(value2)*4, 1); b = 0.2 + 0.5*min(abs(value2)*4, 1);
+wave_1_per_point6=a = 0.45 + 0.25*q1;
+wavecode_2_enabled=1
+wavecode_2_samples=128
 wavecode_2_sep=0
-wavecode_2_bSpectrum=0
+wavecode_2_bSpectrum=1
 wavecode_2_bUseDots=0
-wavecode_2_bDrawThick=0
-wavecode_2_bAdditive=0
+wavecode_2_bDrawThick=1
+wavecode_2_bAdditive=1
 wavecode_2_scaling=1.000000
-wavecode_2_smoothing=0.500000
-wavecode_2_r=1.000000
-wavecode_2_g=1.000000
+wavecode_2_smoothing=0.250000
+wavecode_2_r=0.400000
+wavecode_2_g=0.800000
 wavecode_2_b=1.000000
 wavecode_2_a=1.000000
-wavecode_3_enabled=0
-wavecode_3_samples=512
+wave_2_per_point1=z = floor(sample*128 + 0.5)%2;
+wave_2_per_point2=sm2 = abs(sample*2 - 1);
+wave_2_per_point3=x = 0.5 + (sample - 0.5)*1.0;
+wave_2_per_point4=y = 0.02 + z*min(sqrt(abs(value1))*1.6, 1)*(0.36 - 0.18*sample);
+wave_2_per_point5=r = 0.3 + 0.7*value1; g = 0.8; b = 1;
+wave_2_per_point6=a = 0.3;
+wavecode_3_enabled=1
+wavecode_3_samples=128
 wavecode_3_sep=0
-wavecode_3_bSpectrum=0
+wavecode_3_bSpectrum=1
 wavecode_3_bUseDots=0
-wavecode_3_bDrawThick=0
-wavecode_3_bAdditive=0
+wavecode_3_bDrawThick=1
+wavecode_3_bAdditive=1
 wavecode_3_scaling=1.000000
-wavecode_3_smoothing=0.500000
-wavecode_3_r=1.000000
-wavecode_3_g=1.000000
+wavecode_3_smoothing=0.250000
+wavecode_3_r=0.400000
+wavecode_3_g=0.800000
 wavecode_3_b=1.000000
 wavecode_3_a=1.000000
+wave_3_per_point1=z = floor(sample*128 + 0.5)%2;
+wave_3_per_point2=sm2 = abs(sample*2 - 1);
+wave_3_per_point3=x = 0.5 + (sample - 0.5)*1.0;
+wave_3_per_point4=y = 1 - 0.02 - z*min(sqrt(abs(value1))*1.6, 1)*(0.36 - 0.18*sample);
+wave_3_per_point5=r = 1; g = 0.7 + 0.3*value1; b = 0.35 + 0.6*value1;
+wave_3_per_point6=a = 0.3;
 shapecode_0_enabled=0
 shapecode_0_sides=4
 shapecode_0_additive=0
@@ -239,6 +266,7 @@ per_frame_16=cx = 0.5; cy = 0.5;
 per_frame_17=q1 = kick; q2 = trav; q3 = roll; q4 = sb; q5 = sm; q6 = st; q7 = yaw; q8 = pitch;
 per_frame_18=q9 = hacc; q10 = speed;
 per_frame_19=monitor = kick;
+per_frame_20=q11 = aspecty/aspectx;
 warp_1=`float2 rot2(float2 p, float a) { float c = cos(a); float s = sin(a); return float2(c*p.x - s*p.y, s*p.x + c*p.y); }
 warp_2=`float nz3(float3 q)
 warp_3=`{

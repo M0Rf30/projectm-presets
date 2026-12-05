@@ -11,6 +11,9 @@ They use per-frame equations, custom waves and shapes, and warp and comp pixel s
 | **Nebula Forge**: Hubble-like gas clouds around a white-hot core. The core flares and sends out a shock ring on each kick. | ![](previews/nebula-forge.png) |
 | **Bioluminescent Abyss**: glowing jellyfish, cell-like patterns and plankton in deep water. | ![](previews/bioluminescent-abyss.png) |
 | **Neon Sacred Geometry**: a flower-of-life mandala over a synthwave grid. It snaps 30° on each beat. | ![](previews/neon-sacred-geometry.png) |
+| **Corallo Vivo**: a reaction-diffusion coral reef under moving caustics. Two polar oscilloscope rings, one per stereo channel, wander across the reef and seed new growth in the shape of the waveform. | ![](previews/corallo-vivo.png) |
+| **Lightcycle Highway**: a Tron-style neon highway at lightspeed. The left and right channels are drawn as cyan and orange light walls trailing down the road in perspective, and the spectrum outlines the skyline. | ![](previews/lightcycle-highway.png) |
+| **Pioggia di Codice**: Matrix digital rain in two depth layers. The stereo waveform is written in glyphs across the grid and drips down with the rain, and kicks send a ripple through the code. | ![](previews/pioggia-di-codice.png) |
 
 ## Double presets (`.milk2`)
 

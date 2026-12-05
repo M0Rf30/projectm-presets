@@ -1,4 +1,4 @@
-Created with MILKDROP 3.37 on 13/10/2026 at 01:35:43
+Created with MILKDROP 3.37 on 05/12/2026 at 19:47:32
 github.com/M0Rf30/lactea
 
 blending_pattern=square
@@ -86,32 +86,6 @@ b1x=1.000000
 b2x=1.000000
 b3x=1.000000
 b1ed=0.250000
-wavecode_0_enabled=0
-wavecode_0_samples=512
-wavecode_0_sep=0
-wavecode_0_bSpectrum=0
-wavecode_0_bUseDots=0
-wavecode_0_bDrawThick=0
-wavecode_0_bAdditive=0
-wavecode_0_scaling=1.000000
-wavecode_0_smoothing=0.500000
-wavecode_0_r=1.000000
-wavecode_0_g=1.000000
-wavecode_0_b=1.000000
-wavecode_0_a=1.000000
-wavecode_1_enabled=0
-wavecode_1_samples=512
-wavecode_1_sep=0
-wavecode_1_bSpectrum=0
-wavecode_1_bUseDots=0
-wavecode_1_bDrawThick=0
-wavecode_1_bAdditive=0
-wavecode_1_scaling=1.000000
-wavecode_1_smoothing=0.500000
-wavecode_1_r=1.000000
-wavecode_1_g=1.000000
-wavecode_1_b=1.000000
-wavecode_1_a=1.000000
 wavecode_2_enabled=0
 wavecode_2_samples=512
 wavecode_2_sep=0
@@ -138,6 +112,40 @@ wavecode_3_r=1.000000
 wavecode_3_g=1.000000
 wavecode_3_b=1.000000
 wavecode_3_a=1.000000
+wavecode_0_enabled=1
+wavecode_0_samples=512
+wavecode_0_sep=0
+wavecode_0_bSpectrum=0
+wavecode_0_bUseDots=0
+wavecode_0_bDrawThick=1
+wavecode_0_bAdditive=1
+wavecode_0_scaling=1.000000
+wavecode_0_smoothing=0.500000
+wavecode_0_r=0.550000
+wavecode_0_g=0.120000
+wavecode_0_b=0.000000
+wavecode_0_a=0.700000
+wave_0_per_frame1=t1 = q22; t2 = 0.20 + 0.03*q13; t3 = q9*0.1;
+wave_0_per_point1=s = sample*6.28318 + t3; rr = t2 + 0.16*value1;
+wave_0_per_point2=x = 0.5 + rr*cos(s)*t1; y = 0.5 + rr*sin(s);
+wave_0_per_point3=r = 0.5 + 0.4*q13; g = 0.15*q1; b = 0.0; a = 0.16;
+wavecode_1_enabled=1
+wavecode_1_samples=512
+wavecode_1_sep=0
+wavecode_1_bSpectrum=0
+wavecode_1_bUseDots=0
+wavecode_1_bDrawThick=1
+wavecode_1_bAdditive=1
+wavecode_1_scaling=1.000000
+wavecode_1_smoothing=0.500000
+wavecode_1_r=0.550000
+wavecode_1_g=0.120000
+wavecode_1_b=0.000000
+wavecode_1_a=0.700000
+wave_1_per_frame1=t1 = q22; t2 = q9*0.15; t4 = cos(t2); t5 = sin(t2);
+wave_1_per_point1=u = (sample - 0.5)*0.62; v = 0.15*value2;
+wave_1_per_point2=x = 0.5 + (u*t4 - v*t5)*t1; y = 0.5 + u*t5 + v*t4;
+wave_1_per_point3=e = 1 - abs(sample*2 - 1); r = 0.5; g = 0.1*q1; b = 0; a = 0.12*e;
 shapecode_0_enabled=0
 shapecode_0_sides=4
 shapecode_0_additive=0
@@ -254,6 +262,7 @@ per_frame_15=n1 = if(go,n2,n1); m1 = if(go,m2,m1); t1 = if(go,t2,t1); mo = if(go
 per_frame_16=rn = int(rand(6))+1; n2 = if(go,rn,n2); m2 = if(go,rn+1+int(rand(4)),m2); t2 = if(go,if(below(rand(1),0.4),1,0),t2);
 per_frame_17=q1 = sg; q2 = n1; q3 = m1; q4 = n2; q5 = m2; q6 = mo; q7 = t1; q8 = t2;
 per_frame_18=q15 = min(time-lk, 3); q9 = ph; q10 = bs; q11 = tr; q12 = md; q13 = kf; q14 = ts;
+per_frame_19=q22 = aspecty/aspectx;
 warp_1=`static float H = 0.39;
 warp_2=`float fsq(float2 u, float n, float m)
 warp_3=`{
@@ -477,32 +486,6 @@ b1x=1.000000
 b2x=1.000000
 b3x=1.000000
 b1ed=0.250000
-wavecode_0_enabled=0
-wavecode_0_samples=512
-wavecode_0_sep=0
-wavecode_0_bSpectrum=0
-wavecode_0_bUseDots=0
-wavecode_0_bDrawThick=0
-wavecode_0_bAdditive=0
-wavecode_0_scaling=1.000000
-wavecode_0_smoothing=0.500000
-wavecode_0_r=1.000000
-wavecode_0_g=1.000000
-wavecode_0_b=1.000000
-wavecode_0_a=1.000000
-wavecode_1_enabled=0
-wavecode_1_samples=512
-wavecode_1_sep=0
-wavecode_1_bSpectrum=0
-wavecode_1_bUseDots=0
-wavecode_1_bDrawThick=0
-wavecode_1_bAdditive=0
-wavecode_1_scaling=1.000000
-wavecode_1_smoothing=0.500000
-wavecode_1_r=1.000000
-wavecode_1_g=1.000000
-wavecode_1_b=1.000000
-wavecode_1_a=1.000000
 wavecode_2_enabled=0
 wavecode_2_samples=512
 wavecode_2_sep=0
@@ -529,6 +512,46 @@ wavecode_3_r=1.000000
 wavecode_3_g=1.000000
 wavecode_3_b=1.000000
 wavecode_3_a=1.000000
+wavecode_0_enabled=1
+wavecode_0_samples=512
+wavecode_0_sep=0
+wavecode_0_bSpectrum=0
+wavecode_0_bUseDots=0
+wavecode_0_bDrawThick=1
+wavecode_0_bAdditive=1
+wavecode_0_scaling=1.000000
+wavecode_0_smoothing=0.500000
+wavecode_0_r=1.000000
+wavecode_0_g=0.970000
+wavecode_0_b=0.900000
+wavecode_0_a=0.200000
+wave_0_per_frame1=t1 = q22; t2 = cos(q14); t3 = sin(q14);
+wave_0_per_point1=u = (sample - 1)*1.3; v = 0.13*value1*sample;
+wave_0_per_point2=px = q9 + t2*u - t3*v; py = q10 + t3*u + t2*v;
+wave_0_per_point3=x = 0.5 + px*t1; y = 0.5 + py;
+wave_0_per_point4=r = 1; g = 0.97; b = 0.92; a = 0.12 + 0.35*sample + 0.2*q16;
+wavecode_1_enabled=1
+wavecode_1_samples=128
+wavecode_1_sep=0
+wavecode_1_bSpectrum=1
+wavecode_1_bUseDots=0
+wavecode_1_bDrawThick=1
+wavecode_1_bAdditive=1
+wavecode_1_scaling=1.000000
+wavecode_1_smoothing=0.500000
+wavecode_1_r=1.000000
+wavecode_1_g=0.800000
+wavecode_1_b=0.500000
+wavecode_1_a=0.250000
+wave_1_per_frame1=t1 = q22;
+wave_1_per_point1=an = q1 + (q8 - q1)*sample; rho = 0.20 + 0.9*value1;
+wave_1_per_point2=px = q11 + rho*cos(an); py = q12 + rho*sin(an);
+wave_1_per_point3=x = 0.5 + px*t1; y = 0.5 + py;
+wave_1_per_point4=h = sample*0.78; h2 = h + 0.6667; h3 = h + 0.3333;
+wave_1_per_point5=r = min(max(abs((h - floor(h))*6 - 3) - 1, 0), 1);
+wave_1_per_point6=g = min(max(abs((h2 - floor(h2))*6 - 3) - 1, 0), 1);
+wave_1_per_point7=b = min(max(abs((h3 - floor(h3))*6 - 3) - 1, 0), 1);
+wave_1_per_point8=a = 0.30 + 0.2*q16;
 shapecode_0_enabled=0
 shapecode_0_sides=4
 shapecode_0_additive=0
@@ -652,6 +675,7 @@ per_frame_23=nk = 1.49 + 0.05*dsp*5/7; q6 = 0.5236 + asin(min(max(nk*sin(asin(si
 per_frame_24=nk = 1.49 + 0.05*dsp*6/7; q7 = 0.5236 + asin(min(max(nk*sin(asin(sin(ti)/nk)-1.0472),-0.985),0.985));
 per_frame_25=nk = 1.49 + 0.05*dsp*7/7; q8 = 0.5236 + asin(min(max(nk*sin(asin(sin(ti)/nk)-1.0472),-0.985),0.985));
 per_frame_26=q9 = ex; q10 = ey; q11 = xx; q12 = xy; q13 = din; q14 = ain; q15 = sg; q16 = kf; q17 = bs; q18 = ts; q19 = tr;
+per_frame_27=q22 = aspecty/aspectx;
 warp_1=`static float2 PC = float2(0.0, 0.05);
 warp_2=`static float yf = -0.21;
 warp_3=`float3 spec(float t)

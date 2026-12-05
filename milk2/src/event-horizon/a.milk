@@ -72,32 +72,49 @@ b1x=1.000000
 b2x=1.000000
 b3x=1.000000
 b1ed=0.250000
-wavecode_0_enabled=0
+wavecode_0_enabled=1
 wavecode_0_samples=512
 wavecode_0_sep=0
 wavecode_0_bSpectrum=0
 wavecode_0_bUseDots=0
-wavecode_0_bDrawThick=0
-wavecode_0_bAdditive=0
+wavecode_0_bDrawThick=1
+wavecode_0_bAdditive=1
 wavecode_0_scaling=1.000000
-wavecode_0_smoothing=0.500000
+wavecode_0_smoothing=0.550000
 wavecode_0_r=1.000000
-wavecode_0_g=1.000000
-wavecode_0_b=1.000000
+wavecode_0_g=0.600000
+wavecode_0_b=0.250000
 wavecode_0_a=1.000000
-wavecode_1_enabled=0
+wave_0_per_frame1=t1 = q17; t2 = 0.205 + 0.03*q1; t3 = q9*0.5;
+wave_0_per_point1=ang = sample*6.2831853 + t3;
+wave_0_per_point2=env = min(1, min(sample, 1-sample)*10);
+wave_0_per_point3=rr = t2 + (value1*0.22 + 0.010*sin(sample*37.7 + time))*env;
+wave_0_per_point4=x = 0.5 + rr*cos(ang)*t1; y = 0.5 + rr*sin(ang);
+wave_0_per_point5=dop = 0.5 + 0.5*cos(ang + 3.14159);
+wave_0_per_point6=r = 1; g = 0.50 + 0.4*dop; b = 0.15 + 0.6*dop*dop;
+wave_0_per_point7=a = 0.45 + 0.5*min(abs(value1)*4, 1);
+wavecode_1_enabled=1
 wavecode_1_samples=512
 wavecode_1_sep=0
 wavecode_1_bSpectrum=0
 wavecode_1_bUseDots=0
-wavecode_1_bDrawThick=0
-wavecode_1_bAdditive=0
+wavecode_1_bDrawThick=1
+wavecode_1_bAdditive=1
 wavecode_1_scaling=1.000000
 wavecode_1_smoothing=0.500000
 wavecode_1_r=1.000000
-wavecode_1_g=1.000000
-wavecode_1_b=1.000000
+wavecode_1_g=0.700000
+wavecode_1_b=0.300000
 wavecode_1_a=1.000000
+wave_1_per_frame1=t1 = q17; t2 = cos(q7); t3 = sin(q7);
+wave_1_per_point1=prx = (sample - 0.5)*1.0;
+wave_1_per_point2=pry = value2*0.14*(0.4 + 0.6*sin(sample*3.14159265));
+wave_1_per_point3=px = t2*prx + t3*pry; py = -t3*prx + t2*pry;
+wave_1_per_point4=x = 0.5 + px*t1; y = 0.5 - py;
+wave_1_per_point5=sd = -prx/(abs(prx) + 0.02); dop = 1 + 0.6*sd;
+wave_1_per_point6=env = pow(sin(sample*3.14159265), 0.6);
+wave_1_per_point7=r = 1; g = 0.45 + 0.4*min(abs(value2)*5, 1); b = 0.1 + 0.5*min(abs(value2)*5, 1)*dop*0.5;
+wave_1_per_point8=a = min(1, 0.8*dop*env + 0.4*q1);
 wavecode_2_enabled=0
 wavecode_2_samples=512
 wavecode_2_sep=0
@@ -256,6 +273,7 @@ per_frame_30=q13 = h1a;
 per_frame_31=q14 = h1p;
 per_frame_32=q15 = h2a;
 per_frame_33=q16 = h2p;
+per_frame_34=q17 = aspecty/aspectx;
 warp_1=`shader_body
 warp_2=`{
 warp_3=`  float ar = texsize.x*texsize.w;

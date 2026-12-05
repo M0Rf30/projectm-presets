@@ -72,58 +72,80 @@ b1x=1.000000
 b2x=1.000000
 b3x=1.000000
 b1ed=0.250000
-wavecode_0_enabled=0
+wavecode_0_enabled=1
 wavecode_0_samples=512
 wavecode_0_sep=0
 wavecode_0_bSpectrum=0
 wavecode_0_bUseDots=0
-wavecode_0_bDrawThick=0
-wavecode_0_bAdditive=0
+wavecode_0_bDrawThick=1
+wavecode_0_bAdditive=1
 wavecode_0_scaling=1.000000
-wavecode_0_smoothing=0.500000
-wavecode_0_r=1.000000
-wavecode_0_g=1.000000
+wavecode_0_smoothing=0.600000
+wavecode_0_r=0.600000
+wavecode_0_g=0.900000
 wavecode_0_b=1.000000
 wavecode_0_a=1.000000
-wavecode_1_enabled=0
+wave_0_per_frame1=t1 = 0.5 + 0.08*sin(time*0.4); t2 = 0.2 + 0.05*q1;
+wave_0_per_point1=env = pow(sin(sample*3.14159265), 0.3);
+wave_0_per_point2=x = sample;
+wave_0_per_point3=y = t1 + value1*t2*env*1.5 + 0.02*sin(sample*9 + time*1.5);
+wave_0_per_point4=r = 0.8; g = 0.95; b = 1;
+wave_0_per_point5=a = (0.7 + 0.3*q1)*env;
+wavecode_1_enabled=1
 wavecode_1_samples=512
 wavecode_1_sep=0
 wavecode_1_bSpectrum=0
 wavecode_1_bUseDots=0
-wavecode_1_bDrawThick=0
-wavecode_1_bAdditive=0
+wavecode_1_bDrawThick=1
+wavecode_1_bAdditive=1
 wavecode_1_scaling=1.000000
-wavecode_1_smoothing=0.500000
-wavecode_1_r=1.000000
-wavecode_1_g=1.000000
+wavecode_1_smoothing=0.600000
+wavecode_1_r=0.800000
+wavecode_1_g=0.500000
 wavecode_1_b=1.000000
 wavecode_1_a=1.000000
-wavecode_2_enabled=0
-wavecode_2_samples=512
+wave_1_per_frame1=t1 = 0.5 - 0.08*sin(time*0.4 + 1.0); t2 = 0.15 + 0.04*q1;
+wave_1_per_point1=env = pow(sin(sample*3.14159265), 0.3);
+wave_1_per_point2=x = sample;
+wave_1_per_point3=y = t1 - value2*t2*env + 0.02*sin(sample*7 - time*1.2);
+wave_1_per_point4=r = 0.9; g = 0.7; b = 1;
+wave_1_per_point5=a = (0.45 + 0.3*q1)*env;
+wavecode_2_enabled=1
+wavecode_2_samples=128
 wavecode_2_sep=0
-wavecode_2_bSpectrum=0
+wavecode_2_bSpectrum=1
 wavecode_2_bUseDots=0
-wavecode_2_bDrawThick=0
-wavecode_2_bAdditive=0
+wavecode_2_bDrawThick=1
+wavecode_2_bAdditive=1
 wavecode_2_scaling=1.000000
-wavecode_2_smoothing=0.500000
-wavecode_2_r=1.000000
-wavecode_2_g=1.000000
+wavecode_2_smoothing=0.250000
+wavecode_2_r=0.400000
+wavecode_2_g=0.800000
 wavecode_2_b=1.000000
 wavecode_2_a=1.000000
-wavecode_3_enabled=0
-wavecode_3_samples=512
+wave_2_per_point1=z = floor(sample*128 + 0.5)%2;
+wave_2_per_point2=x = sample;
+wave_2_per_point3=y = 0.02 + z*min(sqrt(abs(value1))*1.6, 1)*0.30;
+wave_2_per_point4=r = 0.8; g = 0.95; b = 1;
+wave_2_per_point5=a = 0.09;
+wavecode_3_enabled=1
+wavecode_3_samples=128
 wavecode_3_sep=0
-wavecode_3_bSpectrum=0
+wavecode_3_bSpectrum=1
 wavecode_3_bUseDots=0
-wavecode_3_bDrawThick=0
-wavecode_3_bAdditive=0
+wavecode_3_bDrawThick=1
+wavecode_3_bAdditive=1
 wavecode_3_scaling=1.000000
-wavecode_3_smoothing=0.500000
-wavecode_3_r=1.000000
-wavecode_3_g=1.000000
+wavecode_3_smoothing=0.250000
+wavecode_3_r=0.400000
+wavecode_3_g=0.800000
 wavecode_3_b=1.000000
 wavecode_3_a=1.000000
+wave_3_per_point1=z = floor(sample*128 + 0.5)%2;
+wave_3_per_point2=x = sample;
+wave_3_per_point3=y = 0.98 - z*min(sqrt(abs(value1))*1.6, 1)*0.28;
+wave_3_per_point4=r = 0.85; g = 0.7; b = 1;
+wave_3_per_point5=a = 0.09;
 shapecode_0_enabled=0
 shapecode_0_sides=4
 shapecode_0_additive=0
@@ -458,33 +480,34 @@ comp_119=`  fb.g = tex2D(sampler_main, uv + uo*1.1).g;
 comp_120=`  fb.b = tex2D(sampler_main, uv + uo*1.2 - ca).b;
 comp_121=`  float3 b2 = GetBlur2(uv);
 comp_122=`  float3 b3 = GetBlur3(uv);
-comp_123=`  col += fb*0.55 + b2*0.18 + b3*(0.22 + 0.5*q6);
-comp_124=`  float cav = tex2D(sampler_noise_hq, p*0.22 + float2(0.3, time*0.004)).z;
-comp_125=`  col *= lerp(0.45, 1.3, smoothstep(0.30, 0.72, cav));
-comp_126=`  col += float3(0.06, 0.24, 0.36)*beam*(0.6 + 0.8*q3 + 0.8*q1);
-comp_127=`  float3 dust = float3(0, 0, 0);
-comp_128=`  for (int i = 0; i < 2; i++)
-comp_129=`  {
-comp_130=`    float fi = float(i);
-comp_131=`    float2 gp = p*(10.0 + 8.0*fi) + float2(fi*5.3, time*(0.30 + 0.2*fi));
-comp_132=`    float2 gid = floor(gp);
-comp_133=`    float4 dn = tex2Dlod(sampler_pw_noise_lq, float4((gid + 0.5)/256.0, 0, 0));
-comp_134=`    float2 dpos = frac(gp) - 0.5 - (dn.rg - 0.5)*0.5;
-comp_135=`    float tw = 0.5 + 0.5*sin(time*(1.5 + 3.0*dn.b) + dn.a*40.0);
-comp_136=`    float big = step(0.93, dn.b);
-comp_137=`    float spike = exp(-abs(dpos.x)*30.0)*exp(-abs(dpos.y)*4.0) + exp(-abs(dpos.y)*30.0)*exp(-abs(dpos.x)*4.0);
-comp_138=`    float dr = length(dpos);
-comp_139=`    dust += float3(0.75, 0.95, 1.0)*step(0.74, dn.a)*(exp(-dr*dr*(240.0 + 300.0*dn.b)) + big*0.5*spike)*tw*(0.6 + 0.7*q1);
-comp_140=`  }
-comp_141=`  col += dust*0.8;
-comp_142=`  col *= 1.0 + 0.6*q1 + 0.25*q6;
-comp_143=`  col = 1.0 - exp(-col*1.2);
-comp_144=`  float l = dot(col, float3(0.3, 0.59, 0.11));
-comp_145=`  col = lerp(float3(l, l, l), col, 1.25);
-comp_146=`  col = saturate(col);
-comp_147=`  col = lerp(col, col*col*(3.0 - 2.0*col), 0.55);
-comp_148=`  float vg = smoothstep(1.2, 0.3, r);
-comp_149=`  col *= lerp(0.40, 1.0, vg);
-comp_150=`  col += float3(0.03, 0.01, 0.09)*(1.0 - vg);
-comp_151=`  ret = col;
-comp_152=`}
+comp_123=`  float wc = smoothstep(0.85, 1.1, min(fb.r, min(fb.g, fb.b))); col = lerp(col, float3(0.9, 0.97, 1.0)*1.2, wc*0.7);
+comp_124=`  col += fb*0.6 + b2*0.18 + b3*(0.22 + 0.5*q6);
+comp_125=`  float cav = tex2D(sampler_noise_hq, p*0.22 + float2(0.3, time*0.004)).z;
+comp_126=`  col *= lerp(0.45, 1.3, smoothstep(0.30, 0.72, cav));
+comp_127=`  col += float3(0.06, 0.24, 0.36)*beam*(0.6 + 0.8*q3 + 0.8*q1);
+comp_128=`  float3 dust = float3(0, 0, 0);
+comp_129=`  for (int i = 0; i < 2; i++)
+comp_130=`  {
+comp_131=`    float fi = float(i);
+comp_132=`    float2 gp = p*(10.0 + 8.0*fi) + float2(fi*5.3, time*(0.30 + 0.2*fi));
+comp_133=`    float2 gid = floor(gp);
+comp_134=`    float4 dn = tex2Dlod(sampler_pw_noise_lq, float4((gid + 0.5)/256.0, 0, 0));
+comp_135=`    float2 dpos = frac(gp) - 0.5 - (dn.rg - 0.5)*0.5;
+comp_136=`    float tw = 0.5 + 0.5*sin(time*(1.5 + 3.0*dn.b) + dn.a*40.0);
+comp_137=`    float big = step(0.93, dn.b);
+comp_138=`    float spike = exp(-abs(dpos.x)*30.0)*exp(-abs(dpos.y)*4.0) + exp(-abs(dpos.y)*30.0)*exp(-abs(dpos.x)*4.0);
+comp_139=`    float dr = length(dpos);
+comp_140=`    dust += float3(0.75, 0.95, 1.0)*step(0.74, dn.a)*(exp(-dr*dr*(240.0 + 300.0*dn.b)) + big*0.5*spike)*tw*(0.6 + 0.7*q1);
+comp_141=`  }
+comp_142=`  col += dust*0.8;
+comp_143=`  col *= 1.0 + 0.6*q1 + 0.25*q6;
+comp_144=`  col = 1.0 - exp(-col*1.2);
+comp_145=`  float l = dot(col, float3(0.3, 0.59, 0.11));
+comp_146=`  col = lerp(float3(l, l, l), col, 1.25);
+comp_147=`  col = saturate(col);
+comp_148=`  col = lerp(col, col*col*(3.0 - 2.0*col), 0.55);
+comp_149=`  float vg = smoothstep(1.2, 0.3, r);
+comp_150=`  col *= lerp(0.40, 1.0, vg);
+comp_151=`  col += float3(0.03, 0.01, 0.09)*(1.0 - vg);
+comp_152=`  ret = col;
+comp_153=`}
